@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HiBid Invoice Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>HiBid Invoice Calculator</h1>
+
+    <section class="card" aria-labelledby="calc-heading">
+      <h2 id="calc-heading" class="sr-only">Calculator</h2>
+
+      <div class="grid">
+        <label class="field">
+          <span>Bid (CAD)</span>
+          <input id="bid" type="number" step="0.01" min="0" inputmode="decimal" value="20" />
+        </label>
+
+        <label class="field">
+          <span>Buyer’s Premium (%)</span>
+          <input id="premiumPct" type="number" step="0.01" min="0" inputmode="decimal" value="17" />
+        </label>
+
+        <label class="field">
+          <span>Handling Fee (CAD)</span>
+          <input id="handling" type="number" step="0.01" min="0" inputmode="decimal" value="1" />
+        </label>
+
+        <label class="field">
+          <span>Tax (%)</span>
+          <input id="taxPct" type="number" step="0.01" min="0" inputmode="decimal" value="13" />
+        </label>
+      </div>
+
+      <p class="hint">Tip: Ontario HST is 13%. Your auction may differ.</p>
+
+      <div class="quick-buttons" role="group" aria-label="Quick bid presets">
+        <button type="button" data-bid="10">$10</button>
+        <button type="button" data-bid="15">$15</button>
+        <button type="button" data-bid="20">$20</button>
+        <button type="button" data-bid="25">$25</button>
+        <button type="button" data-bid="30">$30</button>
+        <button type="button" data-bid="35">$35</button>
+        <button type="button" data-bid="50">$50</button>
+        <button type="button" data-bid="75">$75</button>
+        <button type="button" data-bid="100">$100</button>
+      </div>
+
+      <div id="outputs" class="outputs" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="table-heading">
+      <h2 id="table-heading">Quick Comparison</h2>
+      <div class="table-wrap">
+        <table id="quickTable">
+          <thead>
+            <tr>
+              <th scope="col">Bid</th>
+              <th scope="col">Premium</th>
+              <th scope="col">Handling</th>
+              <th scope="col">Subtotal</th>
+              <th scope="col">Tax</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/utils.js" type="module"></script>
+  <script src="./js/fees-calculator.js" type="module"></script>
+</body>
+</html>
